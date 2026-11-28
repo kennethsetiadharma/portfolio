@@ -12,7 +12,7 @@ Single-page personal portfolio for a CS student. Recruiters must find the projec
 
 ## Page structure
 
-Single page, in this order: Hero (name, intro, showreel) → About (`#about`) → Code Projects (`#work`) → Video Projects (`#videos`) → Footer, with a floating dark glass pill nav: a home icon (scrolls to top) followed by About / Work / Videos, highlighting the section on screen. Hero, About and Work are light; Videos and the footer are near-black.
+Single page, in this order: Hero (name, intro, showreel) → About (`#about`) → Code Projects (`#work`) → Video Projects (`#videos`) → Footer, with a floating dark glass pill nav: a home icon (scrolls to top) followed by About / Work / Videos, highlighting the section on screen. Hero, About and Work are light; Videos and the footer are near-black. The nav and a "Skip to projects" link (visible only on keyboard focus) render in `page.tsx`, not the layout, because their `#hash` links only exist on the home page. Unknown URLs get `app/not-found.tsx`: a 404 in the site's style with one link home.
 
 The first version (chrome 3D die hero, card grids, all light) shipped on 2026-10-01. The redesign (November 2026) replaced the die with the showreel, made About a scroll statement, turned the project grid into full-width rows, and added the dark sections. The die code is in git history before the commit "Remove the 3D die code and three.js dependencies".
 
@@ -22,11 +22,13 @@ The site is **live at https://www.kennethsetiadharma.com** (Vercel, repo `kennet
 
 Redesign checked locally on 2026-11-15 (production build): no console errors on desktop or a 390px phone; the reel, in-view project clips, Kendo YouTube lightbox and reduced-motion fallbacks all work. Lighthouse mobile 95 to 99 / 100 / 96 / 100 over several runs (simulated LCP 2.3 to 2.9 s, TBT 10 ms; with applied throttling LCP is 1.6 s), desktop 99 / 100 / 96 / 100. Best practices is 96 only because the Vercel Analytics script 404s on localhost. Total built JavaScript went from 1,892 KB to about 850 KB (uncompressed) with three.js gone.
 
-**Draft copy to confirm** (written during the redesign; search `src/content/` for `TODO confirm`): the hero `intro`, `about.statement`, and each project's `headline` / `role` / `outcome`. The ASL project has no `role` or `outcome` yet. `about.facts` (school, what you are looking for) is real; an empty list hides the row.
+Re-measured on 2026-11-27 after the copy and polish pass (branch `polish-and-copy`): mobile performance 93 to 96 (simulated LCP 2.7 to 3.2 s; applied throttling 97 to 98, LCP 2.0 s), accessibility 100. `main` measured 95 to 100 on the same machine that day, so the machine was slower than on 2026-11-15; nothing in that pass touched the reel's loading path. Run several times before reading anything into a single score.
+
+**Draft copy to confirm** (search `src/content/` for `TODO confirm`): the hero `intro`, `about.statement`, each project's `headline`, and the ASL `description`. These were rewritten on 2026-11-27 to sound less like ad copy (plain verbs, no slogans, no "so the story lands"); keep that tone when editing. The FridgeMates and Virus Breach `role` / `outcome` lines come from the Nov 2026 resume, so they are real. The ASL project has no `role` or `outcome` yet. Note the resume's Perceivable Design ASL internship (MediaPipe) is a different project from the portfolio's ASL detector (cvzone/Keras); don't merge them. `about.facts` (school, what you are looking for) is real; an empty list hides the row.
 
 **Hero reel:** a 13 s, 1920x1080, 3.4 MB cut: the opening b-roll of the SFU Kendo video (7 s), then 3 s each of Virus Breach and the ASL demo. A FridgeMates segment was tried and removed on 2026-11-15: Kenneth felt the ad's cream title cards looked out of place next to the footage ("for now", so it can come back if it fits better). To recut it, see "Recutting the hero reel".
 
-**Real content in place:** name, "Based in Burnaby, BC", email, portrait, resume PDF, GitHub and LinkedIn links, the FridgeMates project (hackathon winner; logo poster, the 51 s ad as its clip, GitHub, YouTube demo, Devpost, award badge), the Virus Breach and ASL gesture detector projects (with demo clips), the Virus Breach GitHub and YouTube demo links, and the SFU Kendo - Mask Off video.
+**Real content in place:** name, "Based in Burnaby, BC", email, portrait, resume PDF (Nov 2026; the newest copy lives in `~/Documents/Job Search/`), GitHub and LinkedIn links, the FridgeMates project (hackathon winner; logo poster, the 51 s ad as its clip, GitHub, YouTube demo, Devpost, award badge), the Virus Breach and ASL gesture detector projects (with demo clips), the Virus Breach GitHub and YouTube demo links, and the SFU Kendo - Mask Off video.
 
 **Hidden until launch** (`hidden: true` in the content file; the sections skip these, but the data stays so it is easy to restore):
 
@@ -67,7 +69,7 @@ This is where the November 2026 redesign was heading and what Kenneth said along
 
 **Good next steps**, roughly in order of value:
 
-1. Confirm or rewrite the draft copy (`TODO confirm` in `src/content/`), especially each project's `role`: say what Kenneth himself built.
+1. Confirm or rewrite the draft copy (`TODO confirm` in `src/content/`).
 2. A longer, purpose-made showreel with more of his edits. More videos in `videos.ts` (two placeholders are hidden) would also fill out the Videos section.
 3. A phone-frame treatment for app projects like FridgeMates, if real screenshots or a portrait screen recording are available. Not built yet; the `Project` type has no field for it.
 4. The ASL project's `github` link, `role` and `outcome`, and a better-quality demo recording (the only copy is 768p).
@@ -98,7 +100,7 @@ Use the Playwright MCP server to screenshot the running site after any UI change
 
 ```
 src/
-  app/              routes: layout.tsx, page.tsx, globals.css, robots.ts, sitemap.ts; favicon.ico, icon.png, apple-icon.png, opengraph-image.png, twitter-image.png (generated)
+  app/              routes: layout.tsx, page.tsx, not-found.tsx, globals.css, robots.ts, sitemap.ts; favicon.ico, icon.png, apple-icon.png, opengraph-image.png, twitter-image.png (generated)
   components/ui/    shadcn-style components (button, dialog)
   components/motion/ MotionProvider, Reveal, Stagger, ScrollWords (word-by-word scroll reveal, pinned)
   components/icons/ brand SVG icons: GitHub, LinkedIn, YouTube (lucide v1 has no brand icons)
@@ -129,7 +131,7 @@ scripts/           make-icons.mjs (favicon, app icons and link-preview images fr
 - Type: Geist. Hero name `clamp(3rem, 9.5vw, 9rem)`; section statements and the footer contact line `clamp(2.5rem, 6vw, 5rem)`; all `tracking-tighter`, `leading-none`. Section headings are a small muted eyebrow ("Work") over the statement ("Things I've built.").
 - Nav: floating dark glass pill, readable over light and dark.
 - Buttons: dark, rounded (they turn light inside dark sections).
-- Colour: neutral greys plus 1–2 vibrant accents max. The accent is `--brand` (`bg-brand`, `text-brand`). Don't confuse it with shadcn's `accent`, which is a subtle hover background. `--muted-foreground` is darker than the shadcn default on purpose (contrast on the grey page).
+- Colour: neutral greys plus 1–2 vibrant accents max. The accent is `--brand` (`bg-brand`, `text-brand`). Don't confuse it with shadcn's `accent`, which is a subtle hover background. `--muted-foreground` is darker than the shadcn default on purpose (contrast on the grey page). Text selection uses `--brand` (`::selection` in `globals.css`), and the browser `themeColor` in `layout.tsx` is the page grey `#f2f2f2`; change it if the body colour changes.
 - The favicon and share images are still the chrome die (`public/images/die-static.webp`); it no longer appears on the page. `public/images/k-logo.svg` is kept but unused.
 - Use the reference sites (butter.video, landonorris.com, apple.com product pages) for vibe only. Don't copy them.
 
