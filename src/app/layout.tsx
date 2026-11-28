@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
     title: site.name,
     description,
   },
+};
+
+// Matches the flat grey page (oklch(0.96 0 0) in globals.css), so the browser
+// bar on phones blends into the hero instead of sitting on it as a white strip.
+export const viewport: Viewport = {
+  themeColor: "#f2f2f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
