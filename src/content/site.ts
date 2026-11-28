@@ -20,7 +20,7 @@ export const site = {
     github: "https://github.com/kennethsetiadharma",
     linkedin: "https://www.linkedin.com/in/kennethsetiadharma/",
     email: `mailto:${email}`,
-    resume: "/Kenneth Setiadharma Resume - Oct 2026.pdf",
+    resume: "/Kenneth Setiadharma Resume - Nov 2026.pdf",
   },
   nav: [
     { label: "About", href: "#about" },
