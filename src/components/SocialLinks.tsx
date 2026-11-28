@@ -5,18 +5,19 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-const items = [
+const icons = [
   { label: "GitHub", href: site.links.github, Icon: GithubIcon },
   { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedinIcon },
   { label: "Email", href: site.links.email, Icon: Mail },
-  { label: "Resume", href: site.links.resume, Icon: FileText },
 ];
 
-// Row of dark, round icon buttons. Links come from src/content/site.ts.
+// Row of dark, round icon buttons, then a labelled Resume pill: the resume is
+// what recruiters look for, so it shouldn't be a guess between four icons.
+// Links come from src/content/site.ts.
 export function SocialLinks({ className }: { className?: string }) {
   return (
     <ul className={cn("flex items-center gap-3", className)}>
-      {items.map(({ label, href, Icon }) => (
+      {icons.map(({ label, href, Icon }) => (
         <li key={label}>
           <a
             href={href}
@@ -29,6 +30,16 @@ export function SocialLinks({ className }: { className?: string }) {
           </a>
         </li>
       ))}
+      <li>
+        <a
+          href={site.links.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ size: "lg" }), "rounded-full px-4")}
+        >
+          <FileText className="size-4" /> Resume
+        </a>
+      </li>
     </ul>
   );
 }
