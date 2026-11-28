@@ -44,5 +44,5 @@ export const site = {
     work: { eyebrow: "Work", title: "Things I’ve built." },
     videos: { eyebrow: "Videos", title: "Things I’ve cut." },
   },
-  contact: "Want to work together? Say hello.",
+  contact: "Hiring for co-op? Send me an email.",
 } as const;
