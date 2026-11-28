@@ -32,7 +32,7 @@ export const site = {
     photoAlt: "Portrait of Kenneth Setiadharma",
     // TODO confirm: drafted line, edit freely. It lights up word by word on scroll.
     statement:
-      "I write software and edit video. Lately that’s meant a hackathon app, a Java game for class, and a video for SFU Kendo.",
+      "I write software and edit video.",
     /** Short facts shown under the statement; leave the list empty to hide it. */
     facts: [
       { label: "Studying", value: "Computing Science, SFU" },
