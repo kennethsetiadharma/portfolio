@@ -30,7 +30,7 @@ export function Section({
               </p>
             )}
             {title && (
-              <h2 className="text-[clamp(2.5rem,6vw,5rem)] leading-none font-medium tracking-tighter">
+              <h2 className="text-[clamp(2.5rem,6vw,5rem)] leading-none font-medium tracking-tighter text-balance">
                 {title}
               </h2>
             )}

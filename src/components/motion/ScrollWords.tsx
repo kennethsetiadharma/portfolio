@@ -60,7 +60,7 @@ export function ScrollWords({
         <div className="grid items-center gap-10 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-16">
           {media}
           <div>
-            <p className="text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.05] font-medium tracking-tighter">
+            <p className="text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.05] font-medium tracking-tighter text-pretty">
               {words.map((word, i) => (
                 <Word
                   key={i}

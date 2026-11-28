@@ -23,16 +23,16 @@ export function ProjectRow({ project, flip }: { project: Project; flip?: boolean
         {headline ? (
           <>
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            <h3 className="mt-2 text-3xl leading-[1.05] font-medium tracking-tighter md:text-4xl">
+            <h3 className="mt-2 text-3xl leading-[1.05] font-medium tracking-tighter text-balance md:text-4xl">
               {headline}
             </h3>
           </>
         ) : (
-          <h3 className="text-3xl leading-[1.05] font-medium tracking-tighter md:text-4xl">
+          <h3 className="text-3xl leading-[1.05] font-medium tracking-tighter text-balance md:text-4xl">
             {title}
           </h3>
         )}
-        <p className="mt-4 text-muted-foreground">{description}</p>
+        <p className="mt-4 text-pretty text-muted-foreground">{description}</p>
         {facts.length > 0 && (
           <dl className="mt-5 space-y-1.5 text-sm">
             {facts.map(({ label, value }) => (

@@ -9,7 +9,7 @@ export function Hero() {
         <h1 className="text-[clamp(3rem,9.5vw,9rem)] leading-none font-medium tracking-tighter">
           {site.name}
         </h1>
-        <p className="mt-6 max-w-md text-lg text-foreground/80 md:text-xl">
+        <p className="mt-6 max-w-md text-lg text-balance text-foreground/80 md:text-xl">
           {site.intro}
         </p>
         <p className="mt-2 text-muted-foreground">{site.location}</p>
