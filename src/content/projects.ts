@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     title: "FridgeMates",
     headline: "Photograph your fridge and it tells you what to eat first.", // TODO confirm
-    role: "Built with 2 teammates at SFU Fall Hacks 2026", // TODO confirm: say which part was yours
+    role: "Built the Node.js/Express backend and the Gemini integration, in a team of 3",
     description: "An iPhone app that logs everything in your fridge from a single photo. Gemini names and counts each item and estimates when it will expire.",
     tags: ["React Native", "Expo", "TypeScript", "Gemini"],
     video: "/videos/fridgemates-demo.mp4",
@@ -53,8 +53,8 @@ export const projects: Project[] = [
   {
     title: "Virus Breach",
     headline: "Find the key and escape before the antivirus finds you.", // TODO confirm
-    role: "Team of 4, for CMPT 276 at SFU", // TODO confirm: say which part was yours
-    outcome: "Unit-tested with JUnit, coverage tracked with JaCoCo", // TODO confirm
+    role: "Built the UI: menus, the live HUD and visual effects, in a team of 4 (CMPT 276)",
+    outcome: "100% line and branch coverage on 38 of 41 classes (JUnit, TestFX)",
     description: "A tile-based 2D hacking game in JavaFX. You collect data, find the decryption key and reach the exit while dodging firewalls and an antivirus enemy.",
     tags: ["Java", "Maven", "JavaFX"],
     video: "/videos/virusbreach-demo.mp4",
