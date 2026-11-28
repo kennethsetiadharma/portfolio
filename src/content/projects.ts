@@ -38,9 +38,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "FridgeMates",
-    headline: "Your whole fridge, logged from one photo.", // TODO confirm
-    role: "One of 3 developers, built at SFU Fall Hacks 2026", // TODO confirm: say which part was yours
-    description: "An iPhone app that logs your whole fridge from one photo. Gemini identifies and counts each item and estimates expiry dates, so you know what to eat first.",
+    headline: "Photograph your fridge and it tells you what to eat first.", // TODO confirm
+    role: "Built with 2 teammates at SFU Fall Hacks 2026", // TODO confirm: say which part was yours
+    description: "An iPhone app that logs everything in your fridge from a single photo. Gemini names and counts each item and estimates when it will expire.",
     tags: ["React Native", "Expo", "TypeScript", "Gemini"],
     video: "/videos/fridgemates-demo.mp4",
     poster: "/videos/fridgemates-thumbnail.jpg",
@@ -52,10 +52,10 @@ export const projects: Project[] = [
   },
   {
     title: "Virus Breach",
-    headline: "Break in, grab the key, get out.", // TODO confirm
-    role: "One of 4 developers, CMPT 276 at SFU", // TODO confirm: say which part was yours
+    headline: "Find the key and escape before the antivirus finds you.", // TODO confirm
+    role: "Team of 4, for CMPT 276 at SFU", // TODO confirm: say which part was yours
     outcome: "Unit-tested with JUnit, coverage tracked with JaCoCo", // TODO confirm
-    description: "A 2D tile-based hacking game built with JavaFX. Navigate the board, collect data, find the decryption key, and escape through the exit while avoiding firewalls and the antivirus enemy.",
+    description: "A tile-based 2D hacking game in JavaFX. You collect data, find the decryption key and reach the exit while dodging firewalls and an antivirus enemy.",
     tags: ["Java", "Maven", "JavaFX"],
     video: "/videos/virusbreach-demo.mp4",
     poster: "/videos/virusbreach-thumbnail.jpg",
@@ -65,8 +65,8 @@ export const projects: Project[] = [
   },
   {
     title: "Real-Time ASL Hand Gesture Detector",
-    headline: "Reads hand signs live from a webcam.", // TODO confirm
-    description: "A real-time hand gesture recognition system using Python, OpenCV, cvzone, and TensorFlow/Keras.",
+    headline: "Sign at your webcam and it labels the gesture live.", // TODO confirm
+    description: "Written in Python. OpenCV and cvzone find your hand in each frame, and a TensorFlow/Keras model classifies the sign.", // TODO confirm
     // TODO role / outcome: I had nothing to draft these from (solo or team? accuracy? number of signs?).
     tags: ["Python", "OpenCV", "cvzone", "TensorFlow/Keras"],
     video: "/videos/aslgesturedemo.mp4",
