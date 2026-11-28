@@ -191,6 +191,11 @@
   html {
     @apply font-sans;
   }
+  /* Selected text uses the accent, the same lime as the award badge. */
+  ::selection {
+    background: var(--brand);
+    color: oklch(0.145 0 0);
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
