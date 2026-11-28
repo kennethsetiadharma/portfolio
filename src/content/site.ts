@@ -6,7 +6,7 @@ const email = "kenneth.setiadharma@gmail.com";
 export const site = {
   name: "Kenneth Setiadharma",
   // TODO confirm: drafted line, edit freely.
-  intro: "CS student at SFU. I build apps and cut films.",
+  intro: "CS student at SFU. I make apps, games and videos.",
   /** Shown under the intro in the hero. */
   location: "Based in Burnaby, BC",
   /** Hero showreel: a short muted clip and its first frame. Replace both files to change it. */
@@ -32,7 +32,7 @@ export const site = {
     photoAlt: "Portrait of Kenneth Setiadharma",
     // TODO confirm: drafted line, edit freely. It lights up word by word on scroll.
     statement:
-      "I build software people can pick up and use, and I edit video so the story lands.",
+      "I write software and edit video. Lately that’s meant a hackathon app, a Java game for class, and a video for SFU Kendo.",
     /** Short facts shown under the statement; leave the list empty to hide it. */
     facts: [
       { label: "Studying", value: "Computing Science, SFU" },
